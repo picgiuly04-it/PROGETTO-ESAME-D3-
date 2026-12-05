@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FBI Case File · Cinema: Spendere tanto garantisce un bel film? | D3.js</title>
+  <meta name="description" content="Fascicolo d'indagine stile FBI su oltre 100 film in D3.js: budget, incassi mondiali, ROI (Return on Investment) e voti del pubblico.">
+  <meta name="author" content="Giulia Pica">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="Controlli fascicolo">
+    <div class="container topbar-inner">
+      <div class="fbi-topbar-brand">
+        <span class="fbi-badge">FBI · ARCHIVIO SPECIALE</span>
+        <span class="seal-mini">DIVISIONE CINEMA &amp; BOX OFFICE</span>
+      </div>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Cambia tema chiaro o scuro">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark Mode</span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="case-cover">
+    <div class="dossier-ribbon">
+      <div class="container ribbon-inner">
+        <span class="dossier-code">CASE FILE #FBI-CINEMA-01 · FASCICOLO &amp; RULLINO 35MM</span>
+        <span id="data-status" class="status-pill">Caricamento reperti...</span>
+      </div>
+    </div>
+
+    <div class="container cover-body">
+      <div class="kraft-dossier-cover">
+        <div class="kraft-header-row">
+          <div class="fbi-emblem-box">
+            <div class="fbi-wordmark">FBI</div>
+            <div class="fbi-sub-wordmark">FEDERAL BUREAU OF INVESTIGATION</div>
+          </div>
+
+          <div class="kraft-meta-lines" aria-label="Numero fascicolo">
+            <div class="meta-line"><span>Fascicolo N°</span><strong>109</strong></div>
+          </div>
+        </div>
+
+        <div class="kraft-split-grid">
+          <div class="kraft-left-col">
+            <div class="justice-seal-badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="96" height="96">
+                <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3,2" />
+                <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path d="M 42 42 L 78 42 L 74 74 C 72 82 60 87 60 87 C 60 87 48 82 46 74 Z"
+                      fill="none" stroke="currentColor" stroke-width="2" />
+                <line x1="60" y1="45" x2="60" y2="83" stroke="currentColor" stroke-width="1.5" />
+                <text x="60" y="21" text-anchor="middle" font-size="6.5" font-weight="800" fill="currentColor" letter-spacing="0.08em">DEPARTMENT OF JUSTICE</text>
+                <text x="60" y="104" text-anchor="middle" font-size="6" font-weight="800" fill="currentColor" letter-spacing="0.07em">BUREAU OF INVESTIGATION</text>
+              </svg>
+            </div>
+
+            <div class="aperture-ring" aria-hidden="true">
+              <svg viewBox="0 0 240 240" width="196" height="196">
+                <defs>
+                  <radialGradient id="bladeGrad" cx="35%" cy="28%" r="75%">
+                    <stop offset="0%" stop-color="#8A8F98" />
+                    <stop offset="55%" stop-color="#3E424A" />
+                    <stop offset="100%" stop-color="#17191D" />
+                  </radialGradient>
+                </defs>
+                <circle cx="120" cy="120" r="112" fill="#111215" stroke="#2D3139" stroke-width="5" />
+                <circle cx="120" cy="120" r="102" fill="none" stroke="#525866" stroke-width="1.5" />
+                <g fill="url(#bladeGrad)" stroke="#111215" stroke-width="1.8">
+                  <polygon points="120,18 202,52 152,86 98,86" />
+                  <polygon points="202,52 222,120 164,102 152,86" />
+                  <polygon points="120,18 202,52 152,86 98,86" transform="rotate(45 120 120)" />
+                  <polygon points="120,18 202,52 152,86 98,86" transform="rotate(90 120 120)" />
+                  <polygon points="120,18 202,52 152,86 98,86" transform="rotate(135 120 120)" />
+                  <polygon points="120,18 202,52 152,86 98,86" transform="rotate(180 120 120)" />
+                  <polygon points="120,18 202,52 152,86 98,86" transform="rotate(225 120 120)" />
+                  <polygon points="120,18 202,52 152,86 98,86" transform="rotate(270 120 120)" />
+                  <polygon points="120,18 202,52 152,86 98,86" transform="rotate(315 120 120)" />
+                </g>
+                <polygon points="120,84 145,95 156,120 145,145 120,156 95,145 84,120 95,95"
+                         fill="#090A0C" stroke="#D4AF37" stroke-width="1.6" />
+                <ellipse cx="158" cy="72" rx="18" ry="8" transform="rotate(-25 158 72)" fill="rgba(255,255,255,0.16)" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="kraft-main-col">
+            <span class="red-stamp" aria-hidden="true">FEDERAL BUREAU OF INVESTIGATION · DOSSIER</span>
+            <h1>Spendere tanto garantisce un bel film?</h1>
+            <p class="subtitle">
+              Fascicolo d'indagine su oltre 100 pellicole: analizziamo budget, incassi mondiali, ROI (Return on Investment) e gradimento del pubblico per verificare se la spesa garantisca qualità e successo.
+            </p>
+            <div class="frame-credits">
+              <span><strong>Autrice:</strong> Giulia Pica</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span><strong>Supervisione:</strong> Prof. Antonio Belluscio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-footer-note">
+          <span><strong>Fonte dati:</strong> TMDB (&gt;100 film)</span>
+          <span><strong>Stato fascicolo:</strong> Aperto · D3.js</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="evidence-section">
+      <div class="doc-tab">DOSSIER · NOTA INTRODUTTIVA</div>
+      <h2>Obiettivi dell'indagine e guida alla lettura</h2>
+      <p>
+        Nel cinema si tende spesso a collegare budget elevati a incassi sicuri e a film più riusciti. Eppure, mettendo a confronto grandi produzioni e opere indipendenti, i numeri raccontano storie diverse.
+      </p>
+      <p>
+        Questo fascicolo esamina <strong>oltre 100 film</strong> attraverso tre indicatori principali: <strong>budget di produzione</strong>, <strong>incassi mondiali</strong> e <strong>voto medio del pubblico</strong>.
+      </p>
+      <div class="questions-box">
+        <h3>Quesiti sotto indagine</h3>
+        <ul>
+          <li>Quali film superano la soglia di pareggio tra budget e incassi?</li>
+          <li>I film ad alto budget ottengono voti mediamente più alti rispetto a quelli a budget ridotto?</li>
+          <li>Quali titoli generano il miglior <strong>ROI (Return on Investment)</strong> e quali subiscono le perdite più pesanti?</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="evidence-section">
+      <div class="doc-tab">REPERTO N° 01 · SCATTER PLOT</div>
+      <h2>Budget contro Incassi: chi va in attivo?</h2>
+      <p>
+        L'asse orizzontale rappresenta il budget di produzione, quello verticale gli incassi mondiali. Entrambi usano una <strong>scala logaritmica</strong> per rendere leggibili sia i micro-budget sia i grandi incassi.
+      </p>
+      <p>
+        La <strong>linea tratteggiata verde</strong> indica il pareggio. Sopra la linea il film è in attivo, sotto non copre i costi di produzione.
+      </p>
+
+      <div class="evidence-card slide-card">
+        <div class="slide-header" aria-hidden="true">
+          <span class="slide-badge"><i class="slide-dot"></i> DIAPOSITIVA 01 · REPERTO N° 01</span>
+          <span class="slide-spec">PROIEZIONE 35MM · SCALA LOG</span>
+        </div>
+        <div class="slide-screen">
+          <div id="controls-scatter" class="chart-controls"></div>
+          <div id="chart-scatter" class="viz-container"></div>
+          <div id="legend-scatter" class="chart-legend"></div>
+        </div>
+        <p class="chart-note">Passa su un punto per vedere la scheda del film e clicca per aprire la ricerca.</p>
+      </div>
+
+      <div class="finding-box">
+        <p>
+          <strong>Riscontro d'archivio:</strong> Spesso a spese maggiori corrispondono incassi più alti, ma diversi blockbuster restano vicini o sotto il pareggio, mentre molti film a basso budget superano nettamente la soglia.
+        </p>
+      </div>
+    </section>
+
+    <section class="evidence-section">
+      <div class="doc-tab">REPERTO N° 02 · FRAME PER FASCIA VOTI</div>
+      <h2>I soldi comprano la qualità?</h2>
+      <p>
+        I titoli sono suddivisi in <strong>quattro fasce di budget</strong>, ordinate dall'alto in basso da <em>Blockbuster</em> (&gt;$150M) a <em>Low</em> (&lt;$15M).
+      </p>
+      <p>
+        Ogni <strong>mini-frame</strong> rappresenta un film posizionato sul suo voto medio; il colore indica attivo o perdita, mentre la <strong>barra dorata</strong> segna la media di fascia.
+      </p>
+
+      <div class="evidence-card slide-card">
+        <div class="slide-header" aria-hidden="true">
+          <span class="slide-badge"><i class="slide-dot"></i> DIAPOSITIVA 02 · REPERTO N° 02</span>
+          <span class="slide-spec">PROIEZIONE 35MM · MINI-FRAME FASCE</span>
+        </div>
+        <div class="slide-screen">
+          <div id="chart-distribution" class="viz-container"></div>
+          <div id="legend-distribution" class="chart-legend"></div>
+        </div>
+        <p class="chart-note">Fasce dall'alto in basso: Blockbuster (&gt;$150M), Alto ($60M–$150M), Medio ($15M–$60M), Low (&lt;$15M).</p>
+      </div>
+
+      <div class="finding-box">
+        <p>
+          <strong>Riscontro d'archivio:</strong> Le medie di voto restano vicine tra loro in tutte le fasce: un budget alto non garantisce voti più alti e i titoli sopra l'8 compaiono a ogni livello di spesa.
+        </p>
+      </div>
+    </section>
+
+    <section class="evidence-section">
+      <div class="doc-tab">REPERTO N° 03 · BAR CHART DIVERGENTE</div>
+      <h2>Campioni del ROI (Return on Investment) contro i grandi flop</h2>
+      <p>
+        Il <strong>ROI (Return on Investment)</strong> misura quante volte gli incassi ripagano il budget iniziale, offrendo una prospettiva diversa rispetto ai soli incassi totali.
+      </p>
+      <p>
+        A destra (in verde) compaiono i migliori <strong>ROI (Return on Investment)</strong>, a sinistra (in rosso) le maggiori perdite nette in milioni di dollari.
+      </p>
+
+      <div class="evidence-card slide-card">
+        <div class="slide-header" aria-hidden="true">
+          <span class="slide-badge"><i class="slide-dot"></i> DIAPOSITIVA 03 · REPERTO N° 03</span>
+          <span class="slide-spec">PROIEZIONE 35MM · ROI VS PERDITE</span>
+        </div>
+        <div class="slide-screen">
+          <div id="chart-roi" class="viz-container"></div>
+          <div id="legend-roi" class="chart-legend"></div>
+        </div>
+        <p class="chart-note">ROI = Return on Investment · Confronto divergente tra rendimento relativo e perdite nette.</p>
+      </div>
+
+      <div class="finding-box">
+        <p>
+          <strong>Riscontro d'archivio:</strong> I ROI (<em>Return on Investment</em>) più alti arrivano da produzioni a bassissimo budget, mentre le perdite più pesanti in milioni colpiscono soprattutto grandi produzioni.
+        </p>
+      </div>
+    </section>
+
+    <section class="evidence-section closing-section">
+      <div class="doc-tab">RAPPORTO CONCLUSIVO · CASO CHIUSO</div>
+      <h2>Conclusioni dell'indagine</h2>
+      <p>
+        Spendere molto non garantisce né un film più amato dal pubblico né un risultato economico più sicuro: un budget alto amplia le risorse, ma non elimina il rischio al botteghino.
+      </p>
+      <p>
+        Allo stesso tempo, produzioni con budget contenuti possono ottenere ottimi voti e un <strong>ROI (Return on Investment)</strong> molto elevato rispetto all'investimento iniziale.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-colophon">
+    <div class="container colophon-inner">
+      <div>
+        <span class="colophon-label">FONTI DATI</span>
+        <p>
+          Dati cinematografici da <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a> e archivio di riserva verificato (&gt;100 film), visualizzati con <a href="https://d3js.org/" target="_blank" rel="noopener">D3.js v7</a>.
+        </p>
+      </div>
+      <div class="colophon-sign">
+        <strong>Giulia Pica</strong> · Corso TDAD · Supervisione: Prof. Antonio Belluscio
+      </div>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" style="opacity: 0;"></div>
+  <script src="script.js"></script>
+</body>
+</html>
